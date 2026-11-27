@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Testolina — Giochi educativi con il tempo-schermo giusto</title>
+  <meta name="description" content="Giochi educativi per bambini dai 4 ai 12 anni: lettura, italiano, inglese, matematica, logica e memoria. Tempo-schermo deciso dal genitore, zero pubblicità, pagamento unico.">
+  <meta property="og:title" content="Testolina — Se deve usare il tablet, che almeno impari.">
+  <meta property="og:description" content="Giochi educativi per bambini 4-12 anni con limite di tempo, pause obbligatorie e missioni nel mondo reale. Pagamento unico, niente abbonamento.">
+  <meta name="theme-color" content="#FF8A3D">
+  <link rel="icon" href="app/icons/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg: #FFF7EA; --ink: #2B2840; --muted: #6E6984; --primary: #FF8A3D; --primary-dk: #E06A1F; --good: #3DBB78; --card: #fff; --line: #EFE4D2; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Nunito', system-ui, sans-serif; background: var(--bg); color: var(--ink); font-weight: 600; line-height: 1.5; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+    nav { display: flex; align-items: center; justify-content: space-between; padding: 16px 0; }
+    .brand { font-weight: 900; font-size: 1.6rem; color: var(--primary); display: flex; align-items: center; gap: 8px; text-decoration: none; }
+    .brand img { width: 38px; height: 38px; border-radius: 10px; }
+    .btn { display: inline-block; background: var(--primary); color: #fff; font-weight: 900; padding: 15px 26px; border-radius: 18px; text-decoration: none; box-shadow: 0 4px 0 var(--primary-dk); font-size: 1.1rem; text-align: center; }
+    .btn.ghost { background: #fff; color: var(--ink); box-shadow: 0 4px 0 var(--line), inset 0 0 0 2px var(--line); }
+    .btn.sm { padding: 10px 16px; font-size: .95rem; }
+    h1 { font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.08; font-weight: 900; margin: 10px 0 14px; letter-spacing: -1px; }
+    h2 { font-size: clamp(1.6rem, 3.5vw, 2.3rem); font-weight: 900; line-height: 1.15; margin: 0 0 12px; }
+    h3 { font-weight: 900; margin: 6px 0; font-size: 1.2rem; }
+    .hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 32px; align-items: center; padding: 26px 0 50px; }
+    .hero p.lead { font-size: 1.2rem; color: var(--muted); margin: 0 0 22px; }
+    .hero .cta { display: flex; gap: 12px; flex-wrap: wrap; }
+    .hero small { display: block; margin-top: 12px; color: var(--muted); }
+    .phone { background: #2B2840; border-radius: 40px; padding: 12px; max-width: 320px; margin: 0 auto; box-shadow: 0 30px 60px rgba(60,40,20,.25); }
+    .phone iframe { width: 100%; height: 600px; border: 0; border-radius: 30px; background: var(--bg); display: block; }
+    section { padding: 56px 0; }
+    .alt { background: #fff; }
+    .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .card { background: var(--card); border-radius: 22px; padding: 22px; box-shadow: 0 6px 18px rgba(80,50,20,.08); }
+    .alt .card { background: var(--bg); box-shadow: none; }
+    .ico { font-size: 2.2rem; }
+    .muted { color: var(--muted); }
+    .problem { font-size: 1.15rem; max-width: 760px; }
+    .worlds { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .world { border-radius: 20px; padding: 18px; background: #fff; border-bottom: 6px solid var(--c); }
+    .world b { display: block; font-size: 1.1rem; }
+    .ages { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .age { background: #fff; border-radius: 18px; padding: 16px; }
+    .age .n { font-size: 1.6rem; font-weight: 900; color: var(--primary); }
+    .vs { width: 100%; border-collapse: collapse; background: #fff; border-radius: 20px; overflow: hidden; }
+    .vs th, .vs td { padding: 14px; text-align: left; border-bottom: 1px solid var(--line); }
+    .vs th { background: #2B2840; color: #fff; }
+    .vs td:nth-child(2) { font-weight: 900; color: #1F7A4A; }
+    .price-box { max-width: 520px; margin: 0 auto; text-align: center; background: #fff; border-radius: 28px; padding: 32px 24px; box-shadow: 0 20px 50px rgba(80,50,20,.12); border: 3px solid var(--primary); }
+    .price-box .p { font-size: 3.2rem; font-weight: 900; color: var(--primary); line-height: 1; }
+    .price-box s { color: var(--muted); font-size: 1.3rem; }
+    .price-box ul { text-align: left; list-style: none; padding: 0; margin: 20px 0; }
+    .price-box li { padding: 7px 0; border-bottom: 1px dashed var(--line); }
+    .badge { display: inline-block; background: #FFF0DE; color: #9A5A1F; padding: 6px 14px; border-radius: 99px; font-weight: 800; font-size: .9rem; }
+    details { background: #fff; border-radius: 18px; padding: 16px 20px; margin-bottom: 10px; }
+    summary { font-weight: 900; cursor: pointer; font-size: 1.05rem; }
+    details p { margin: 10px 0 0; color: var(--muted); }
+    footer { padding: 30px 0 50px; color: var(--muted); font-size: .9rem; text-align: center; }
+    @media (max-width: 820px) {
+      .hero, .grid3, .grid2, .worlds { grid-template-columns: 1fr; }
+      .ages { grid-template-columns: 1fr 1fr; }
+      .phone iframe { height: 540px; }
+      .vs th, .vs td { padding: 10px 8px; font-size: .9rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="#"><img src="app/icons/icon-192.png" alt="">Testolina</a>
+      <a class="btn sm" href="app/">Prova gratis</a>
+    </nav>
+
+    <header class="hero">
+      <div>
+        <span class="badge">Per bambini dai 4 ai 12 anni</span>
+        <h1>Se deve usare il tablet, che almeno impari qualcosa.</h1>
+        <p class="lead">Testolina trasforma il tempo-schermo in tempo che fa crescere: lettura, italiano, inglese, matematica, logica e memoria. Con limiti e pause decisi da te, e premi anche per quello che tuo figlio fa <b>lontano</b> dallo schermo.</p>
+        <div class="cta"><a class="btn" href="app/">Provalo gratis adesso</a><a class="btn ghost" href="#prezzo">Vedi il prezzo</a></div>
+        <small>Nessuna registrazione. Funziona su telefono, tablet e computer. Anche offline.</small>
+      </div>
+      <div class="phone"><iframe src="app/?nosw" title="Anteprima di Testolina" loading="lazy"></iframe></div>
+    </header>
+  </div>
+
+  <section class="alt">
+    <div class="wrap">
+      <h2>Lo sappiamo: toglierglielo del tutto è impossibile.</h2>
+      <p class="problem">Al ristorante, in auto, mentre prepari la cena. Il telefono finisce in mano ai bambini, e di solito su video di persone che mangiano, scherzi, giochini pieni di pubblicità e acquisti nascosti. Ore che non lasciano niente. <b>Testolina non ti chiede di vietare lo schermo: ti aiuta a renderlo utile e a farlo spegnere al momento giusto.</b></p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Come funziona</h2>
+      <div class="grid3">
+        <div class="card"><div class="ico">⚙️</div><h3>1. Tu imposti</h3><p class="muted">Età, obiettivi (cosa vuoi far migliorare), minuti al giorno e ogni quanto fare la pausa. Tutto protetto da un PIN.</p></div>
+        <div class="card"><div class="ico">🎮</div><h3>2. Lui gioca e impara</h3><p class="muted">Percorsi a livelli, sfide finali e un cucciolo virtuale da curare con le stelle guadagnate rispondendo bene.</p></div>
+        <div class="card"><div class="ico">🌳</div><h3>3. Poi si stacca</h3><p class="muted">Pause obbligatorie per occhi e corpo. A fine tempo il cucciolo va a dormire e propone una missione nel mondo reale.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap">
+      <h2>6 mondi, 5 gradi di difficoltà</h2>
+      <p class="muted">Scegli tu quali mondi attivare. I contenuti si adattano all’età e crescono di grado in grado.</p>
+      <div class="worlds">
+        <div class="world" style="--c:#4CAF7D"><b>📖 Bosco delle Parole</b>Ascolto, lettura ad alta voce con microfono, scioglilingua, comprensione del testo.</div>
+        <div class="world" style="--c:#F29E38"><b>✏️ Villaggio dell’Italiano</b>Lettere, sillabe, articoli, frasi da completare, ortografia e trappole grammaticali.</div>
+        <div class="world" style="--c:#3D8FD6"><b>🌍 Isola Inglese</b>Parole, colori, numeri e frasi con la pronuncia madrelingua. Ripeti e verifica.</div>
+        <div class="world" style="--c:#E05A5A"><b>🔢 Montagna dei Numeri</b>Dal contare alle frazioni: tabelline, problemi, perimetri. Esercizi sempre nuovi.</div>
+        <div class="world" style="--c:#8E6CD1"><b>🧩 Castello dei Rompicapo</b>Sequenze, intrusi, incastri di forme, rotazione mentale, ragionamento.</div>
+        <div class="world" style="--c:#2BA8A0"><b>🧠 Grotta della Memoria</b>Memory, sequenze di colori, ricorda gli oggetti: attenzione e concentrazione.</div>
+      </div>
+      <div class="ages" style="margin-top:18px">
+        <div class="age"><div class="n">4-5</div>Pre-lettura: suoni, figure, contare. La voce legge tutte le consegne.</div>
+        <div class="age"><div class="n">6-7</div>Prima e seconda: sillabe, prime parole in inglese, addizioni.</div>
+        <div class="age"><div class="n">8-9</div>Terza e quarta: frasi, articoli, tabelline, problemi.</div>
+        <div class="age"><div class="n">10+</div>Quinta e oltre: grammatica, traduzioni, frazioni, logica.</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Pensato dalla parte del genitore</h2>
+      <div class="grid2">
+        <div class="card"><div class="ico">⏱️</div><h3>Tempo-schermo sotto controllo</h3><p class="muted">Limite giornaliero, pause obbligatorie ogni 10-30 minuti con esercizi per occhi e corpo. Solo tu puoi aggiungere minuti.</p></div>
+        <div class="card"><div class="ico">📊</div><h3>Vedi cosa sta imparando</h3><p class="muted">Minuti al giorno, precisione per materia, errori da ripassare insieme e consigli pratici.</p></div>
+        <div class="card"><div class="ico">🌳</div><h3>Premi la vita vera</h3><p class="muted">Ogni giorno una missione offline (apparecchiare, leggere un libro di carta, giocare fuori). La confermi tu e vale stelle.</p></div>
+        <div class="card"><div class="ico">🔒</div><h3>Zero pubblicità, zero dati</h3><p class="muted">Nessun account per il bambino, nessun tracciamento, nessun acquisto in-app. I dati restano sul tuo dispositivo.</p></div>
+        <div class="card"><div class="ico">🎖️</div><h3>Diplomi da stampare</h3><p class="muted">Quando supera la Sfida finale di un mondo, stampi il diploma con il suo nome. Da appendere in cameretta.</p></div>
+        <div class="card"><div class="ico">👨‍👩‍👧‍👦</div><h3>Fino a 4 bambini</h3><p class="muted">Una sola licenza per tutta la famiglia, ognuno con il suo percorso, i suoi limiti e i suoi cuccioli.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap">
+      <h2>Testolina vs. il solito telefono</h2>
+      <table class="vs">
+        <tr><th></th><th>Testolina</th><th>Video e giochini gratis</th></tr>
+        <tr><td>Contenuti</td><td>Educativi, per età</td><td>Casuali</td></tr>
+        <tr><td>Pubblicità</td><td>Zero</td><td>Continua</td></tr>
+        <tr><td>Limite di tempo</td><td>Deciso da te</td><td>Infinito</td></tr>
+        <tr><td>Pause</td><td>Obbligatorie</td><td>Mai</td></tr>
+        <tr><td>Premia le attività offline</td><td>Sì, ogni giorno</td><td>No</td></tr>
+        <tr><td>Costo</td><td>Una volta sola</td><td>“Gratis” (paghi con l’attenzione)</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section id="prezzo">
+    <div class="wrap">
+      <div class="price-box">
+        <span class="badge">Prezzo di lancio</span>
+        <h2 style="margin-top:12px">Paghi una volta. È tuo per sempre.</h2>
+        <div><s>49,90 €</s></div>
+        <div class="p">29,90 €</div>
+        <p class="muted">Nessun abbonamento. Meno di una pizza al mese per un anno… ma la paghi una volta sola.</p>
+        <ul>
+          <li>✅ 6 mondi, tutti i livelli e le Sfide finali</li>
+          <li>✅ 5 gradi di difficoltà: cresce con tuo figlio fino a 12 anni</li>
+          <li>✅ Fino a 4 bambini</li>
+          <li>✅ Report per i genitori e diplomi stampabili</li>
+          <li>✅ Aggiornamenti dei contenuti inclusi</li>
+          <li>✅ Garanzia “soddisfatti o rimborsati” 14 giorni</li>
+        </ul>
+        <!-- Sostituisci href con il tuo link di pagamento (Stripe Payment Link o Lemon Squeezy) -->
+        <a class="btn" style="display:block" href="#" id="buy">Acquista ora — 29,90 €</a>
+        <p class="muted" style="font-size:.9rem;margin-top:12px">Ricevi subito via email il codice di attivazione. <a href="app/">Oppure prova gratis prima →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap" style="max-width:780px">
+      <h2>Domande frequenti</h2>
+      <details><summary>Su quali dispositivi funziona?</summary><p>Su qualsiasi telefono, tablet o computer con un browser moderno (Chrome, Safari, Edge). Puoi aggiungerla alla schermata Home come un’app e funziona anche senza internet.</p></details>
+      <details><summary>Devo creare un account per mio figlio?</summary><p>No. Non chiediamo nessun dato del bambino. Nome, progressi e impostazioni restano salvati solo sul tuo dispositivo. Puoi fare un backup e trasferirlo su un altro.</p></details>
+      <details><summary>Come funziona il limite di tempo?</summary><p>Scegli i minuti al giorno e ogni quanto fare la pausa. Finito il tempo, l’app si ferma e propone un’attività lontano dallo schermo. Solo con il tuo PIN puoi aggiungere minuti.</p></details>
+      <details><summary>Il microfono registra la voce di mio figlio?</summary><p>No. La lettura ad alta voce usa il riconoscimento vocale del browser solo per verificare la parola; l’audio non viene salvato dall’app. Puoi disattivare il microfono dalle impostazioni: i giochi vengono sostituiti da versioni senza voce.</p></details>
+      <details><summary>Perché a pagamento, se ci sono app gratis?</summary><p>Perché le app “gratis” si pagano con pubblicità, dati e trucchi per tenere i bambini incollati allo schermo. Testolina fa il contrario: guadagna una volta sola e ha tutto l’interesse a farlo spegnere al momento giusto.</p></details>
+      <details><summary>E se non mi piace?</summary><p>Prima puoi provarla gratis senza limiti di tempo. Se dopo l’acquisto non sei soddisfatto, scrivici entro 14 giorni e ti rimborsiamo.</p></details>
+    </div>
+  </section>
+
+  <footer class="wrap">
+    <p>© 2026 Testolina · <a href="#">Privacy</a> · <a href="#">Termini e condizioni</a> · <a href="#">Contatti</a></p>
+    <p>Testolina non sostituisce la scuola né il tempo passato insieme: è un aiuto per rendere migliore il tempo-schermo che c’è già.</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "name": "Testolina — giochi che fanno crescere",
+  "short_name": "Testolina",
+  "description": "Giochi educativi per bambini dai 4 ai 12 anni con tempo-schermo controllato dal genitore.",
+  "lang": "it",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#FFF7EA",
+  "theme_color": "#FF8A3D",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
